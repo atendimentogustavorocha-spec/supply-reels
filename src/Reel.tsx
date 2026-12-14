@@ -144,7 +144,7 @@ const Brackets: React.FC<{show: number; t: number; label: string; w: number; h: 
   const L = 60, B = 10;
   const bw = Math.min(Math.max(w, 180), 960), bh = Math.min(Math.max(h, 140), 900);
   const box = {left: 540 - bw / 2, top: 760 - bh / 2, w: bw, h: bh};
-  const corner = (st: React.CSSProperties) => <div style={{position: 'absolute', width: L, height: L, borderColor: Y, borderStyle: 'solid', borderWidth: 0, filter: `drop-shadow(0 0 12px ${Y})`, ...st}} />;
+  const corner = (st: React.CSSProperties) => <div style={{position: 'absolute', width: L, height: L, borderColor: Y, borderStyle: 'solid', borderWidth: 0, filter: `drop-shadow(0 0 3px #000) drop-shadow(0 0 2px #000) drop-shadow(0 0 12px ${Y})`, ...st}} />;
   return (
     <div style={{position: 'absolute', left: box.left, top: box.top, width: box.w, height: box.h, opacity: k, transform: `scale(${(2 - k) * s})`}}>
       {corner({left: 0, top: 0, borderLeftWidth: B, borderTopWidth: B})}
