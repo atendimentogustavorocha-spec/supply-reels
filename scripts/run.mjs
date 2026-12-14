@@ -1,0 +1,132 @@
+// Supply TCG - gera o Reel do dia (roteiro -> voz -> video) e deixa pronto para publicar.
+import fs from 'node:fs';
+import path from 'node:path';
+import {execSync} from 'node:child_process';
+import {bundle} from '@remotion/bundler';
+import {renderMedia, selectComposition} from '@remotion/renderer';
+
+const ROOT = process.cwd();
+const PUB = path.join(ROOT, 'public');
+const OUT = path.join(ROOT, 'out');
+fs.mkdirSync(OUT, {recursive: true});
+
+const XI = process.env.ELEVENLABS_API_KEY;
+const VOICE = process.env.VOICE_ID || 'pVSw9LrDvZwrzYvn5R1h';
+const SHEET = process.env.SHEET_CSV_URL || '';
+const FORCE = process.env.FORCE_ROW || '';
+const CTA = 'Quer carta boa por preço justo? Entra no grupo de leilão da Supply, o link tá na bio!';
+const FOOTER = '\n\n🔥 Leilão toda semana no nosso grupo do WhatsApp. Link na bio!\n#pokemontcg #pokemon #tcg #colecionador #supplytcg';
+
+if (!XI) throw new Error('Falta o segredo ELEVENLABS_API_KEY');
+
+// ---------- CSV ----------
+function parseCSV(text) {
+  const rows = []; let row = []; let cur = ''; let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { cur += '"'; i++; }
+      else if (c === '"') q = false;
+      else cur += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(cur); cur = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(cur); rows.push(row); row = []; cur = '';
+    } else cur += c;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  const [h, ...rest] = rows.filter((r) => r.some((x) => x.trim()));
+  const idx = (name) => h.findIndex((x) => x.trim().toLowerCase().startsWith(name));
+  const col = {n: idx('n'), status: idx('status'), gancho: idx('gancho'), carta: idx('carta'), id: idx('id'), roteiro: idx('roteiro'), legenda: idx('legenda')};
+  return rest.map((r) => Object.fromEntries(Object.entries(col).map(([k, i]) => [k, (r[i] || '').trim()])));
+}
+
+async function loadRows() {
+  if (SHEET) {
+    const r = await fetch(SHEET);
+    if (r.ok) return parseCSV(await r.text());
+    console.warn('Planilha online indisponivel, usando roteiros.csv do repositorio');
+  }
+  return parseCSV(fs.readFileSync(path.join(ROOT, 'roteiros.csv'), 'utf8'));
+}
+
+// ---------- escolher roteiro ----------
+const posted = JSON.parse(fs.readFileSync(path.join(ROOT, 'state/posted.json'), 'utf8'));
+const rows = await loadRows();
+const valid = (r) => /^[a-z0-9.]+-[a-z0-9]+$/i.test(r.id) && r.roteiro;
+const row = FORCE
+  ? rows.find((r) => r.n === FORCE)
+  : rows.find((r) => r.status.toUpperCase() === 'OK' && valid(r) && !posted.includes(r.n));
+if (!row) { console.log('Nenhum roteiro OK pendente.'); fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify({skip: true})); process.exit(0); }
+console.log(`Roteiro ${row.n}: ${row.gancho} / ${row.carta}`);
+
+// ---------- carta ----------
+const [set, num] = row.id.split('-');
+let card = await fetch(`https://images.pokemontcg.io/${set}/${num}_hires.png`);
+if (!card.ok) card = await fetch(`https://images.pokemontcg.io/${set}/${num}.png`);
+if (!card.ok) throw new Error('Imagem da carta nao encontrada para ' + row.id);
+fs.writeFileSync(path.join(PUB, 'carta.png'), Buffer.from(await card.arrayBuffer()));
+
+// ---------- efeitos sonoros ----------
+if (!fs.existsSync(path.join(PUB, 'whoosh.mp3'))) {
+  execSync(`ffmpeg -v error -y -f lavfi -i "anoisesrc=d=0.5:c=pink:a=0.5" -af "highpass=f=400,lowpass=f=6000,afade=t=in:d=0.15,afade=t=out:st=0.2:d=0.3,volume=0.5" ${PUB}/whoosh.mp3`);
+  execSync(`ffmpeg -v error -y -f lavfi -i "sine=f=80:d=0.35" -af "afade=t=out:st=0.05:d=0.3,volume=2" ${PUB}/hit.mp3`);
+}
+
+// ---------- voz (ElevenLabs) ----------
+const text = `${row.roteiro} ${CTA}`;
+const models = (process.env.XI_MODELS || 'eleven_v3,eleven_multilingual_v2').split(',');
+let tts;
+for (const model of models) {
+  const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}/with-timestamps?output_format=mp3_44100_128`, {
+    method: 'POST',
+    headers: {'xi-api-key': XI, 'Content-Type': 'application/json'},
+    body: JSON.stringify({text, model_id: model, voice_settings: {stability: 0.4, similarity_boost: 0.75}}),
+  });
+  if (r.ok) { tts = await r.json(); console.log('Voz gerada com', model); break; }
+  console.warn(`Modelo ${model} falhou: ${r.status} ${(await r.text()).slice(0, 200)}`);
+}
+if (!tts) throw new Error('Nao foi possivel gerar a voz');
+fs.writeFileSync(path.join(PUB, 'narracao.mp3'), Buffer.from(tts.audio_base64, 'base64'));
+
+const al = tts.alignment;
+const chars = al.characters, st = al.character_start_times_seconds, en = al.character_end_times_seconds;
+const ctaIdx = text.length - CTA.length;
+const ganchoWords = row.gancho.toLowerCase().split(/\s+/);
+const words = [];
+let i = 0;
+while (i < chars.length && i < ctaIdx) {
+  while (i < chars.length && /\s/.test(chars[i])) i++;
+  if (i >= ctaIdx) break;
+  const s = st[i]; let w = '';
+  while (i < chars.length && !/\s/.test(chars[i])) { w += chars[i]; i++; }
+  const clean = w.replace(/[^\p{L}\p{N}]/gu, '');
+  const hot = (clean.length >= 3 && clean === clean.toUpperCase() && /\p{L}/u.test(clean)) || ganchoWords.includes(clean.toLowerCase());
+  words.push({w, s: Math.max(0, s), hot});
+}
+const ctaStart = Math.max(4, (st[Math.min(ctaIdx, st.length - 1)] ?? 10) - 0.1);
+const duration = (en[en.length - 1] ?? ctaStart + 4) + 0.8;
+
+// frases para posicionar o zoom
+const sentenceStarts = [0];
+for (let k = 1; k < words.length; k++) if (/[.!?…]$/.test(words[k - 1].w)) sentenceStarts.push(words[k].s);
+let zoomStart = sentenceStarts[1] ?? Math.min(2.6, ctaStart * 0.2);
+let zoomEnd = sentenceStarts[2] ?? zoomStart + 2.2;
+zoomEnd = Math.min(Math.max(zoomEnd, zoomStart + 1.6), zoomStart + 2.6, ctaStart - 1.5);
+
+const props = {
+  gancho: row.gancho, cartaNome: row.carta, cartaSrc: 'carta.png', infoLabel: row.carta.toUpperCase(),
+  chips: [], audio: 'narracao.mp3', words, ctaStart, zoomLabel: '', zoomStart, zoomEnd, duration,
+};
+fs.writeFileSync(path.join(OUT, 'props.json'), JSON.stringify(props, null, 1));
+
+// ---------- render ----------
+const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index.ts'), publicDir: PUB});
+const composition = await selectComposition({serveUrl, id: 'Reel', inputProps: props});
+const file = `reel-${new Date().toISOString().slice(0, 10)}-${row.n}.mp4`;
+await renderMedia({composition, serveUrl, codec: 'h264', crf: 20, x264Preset: 'medium', concurrency: 1, inputProps: props, outputLocation: path.join(OUT, file)});
+
+const caption = `${row.legenda}${FOOTER}`;
+fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify({skip: false, n: row.n, file, caption}));
+console.log('Pronto:', file);
