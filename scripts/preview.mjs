@@ -49,7 +49,7 @@ for (const row of rows) {
       src = `prev-${row.n}.png`; fs.writeFileSync(path.join(PUB, src), Buffer.from(await card.arrayBuffer()));
     } else { html += `<h3>${row.n} - ${row.gancho}: sem imagem (${row.status})</h3>`; continue; }
     const props = {gancho: row.gancho, cartaNome: row.carta, cartaSrc: src, infoLabel: row.carta.toUpperCase(), chips: [], audio: '', words: [{w: row.gancho, s: 0}],
-      ctaStart: 9, zoomLabel: row.zt || '', zoomStart: 2, zoomEnd: 5, duration: 14,
+      ctaStart: 12, zoomLabel: row.zt || '', zoomStart: 2, zoomEnd: 5, duration: 17,
       zoomX: num(row.zx, 0.5), zoomY: num(row.zy, 0.33), zoomW: num(row.zw, 0.2), zoomH: num(row.zh, 0.16), zoomScale: num(row.zs, 2.0)};
     const comp = await selectComposition({serveUrl, id: 'Reel', inputProps: props});
     for (const [tag, fr] of [['a', 50], ['b', 90]]) {
