@@ -1,0 +1,47 @@
+name: Previa de video (nao posta)
+
+on:
+  workflow_dispatch:
+    inputs:
+      row:
+        description: 'Numero do roteiro'
+        required: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: reel
+  cancel-in-progress: false
+
+jobs:
+  previa:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji
+      - run: npm install --no-audit --no-fund
+      - name: Gerar video
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
+          FORCE_ROW: ${{ github.event.inputs.row }}
+        run: node scripts/run.mjs
+      - name: Montar pagina
+        run: |
+          mkdir -p site/videos
+          cp out/*.mp4 site/videos/
+          F=$(jq -r .file out/meta.json)
+          C=$(jq -r .caption out/meta.json)
+          echo "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width'><body style='background:#111;color:#fff;font-family:sans-serif;text-align:center'><h3>Previa roteiro ${{ github.event.inputs.row }}</h3><video src='videos/$F' controls playsinline style='max-width:100%;max-height:85vh'></video><pre style='white-space:pre-wrap;text-align:left'>$C</pre>" > site/previa.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - uses: actions/deploy-pages@v4
