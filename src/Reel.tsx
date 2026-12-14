@@ -114,8 +114,8 @@ const Card: React.FC<ReelProps> = (p) => {
   const flip = interpolate(t, [fl, fl + 0.9], [0, 1], {...clamp, easing: Easing.bezier(0.7, 0, 0.3, 1)});
   rotY += flip * 360;
   // desire glow
-  const g1 = p.zoomEnd + 3.6;
-  const glow = interpolate(t, [g1, g1 + 0.4, end - 0.6, end - 0.1], [0, 1, 1, 0], clamp);
+  const g1 = Math.min(p.zoomEnd + 3.6, end - 1.2);
+  const glow = g1 > 0 ? interpolate(t, [g1, g1 + 0.4, end - 0.6, end - 0.1], [0, 1, 1, 0], clamp) : 0;
   const pulse = 1 + glow * 0.03 * Math.sin(t * 10);
   scale *= pulse;
   const holo = ((t * 0.55) % 1.6) / 1.6;
