@@ -76,13 +76,13 @@ if (!fs.existsSync(path.join(PUB, 'whoosh.mp3'))) {
 
 // ---------- voz (ElevenLabs) ----------
 const text = `${row.roteiro} ${CTA}`;
-const models = (process.env.XI_MODELS || 'eleven_v3,eleven_multilingual_v2').split(',');
+const models = (process.env.XI_MODELS || 'eleven_multilingual_v2').split(',');
 let tts;
 for (const model of models) {
   const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}/with-timestamps?output_format=mp3_44100_128`, {
     method: 'POST',
     headers: {'xi-api-key': XI, 'Content-Type': 'application/json'},
-    body: JSON.stringify({text, model_id: model, voice_settings: {stability: 0.4, similarity_boost: 0.75}}),
+    body: JSON.stringify({text, model_id: model, voice_settings: {stability: 0.5, similarity_boost: 0.8, style: 0, use_speaker_boost: true}}),
   });
   if (r.ok) { tts = await r.json(); console.log('Voz gerada com', model); break; }
   console.warn(`Modelo ${model} falhou: ${r.status} ${(await r.text()).slice(0, 200)}`);
