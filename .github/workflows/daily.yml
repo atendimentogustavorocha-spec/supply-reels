@@ -1,0 +1,109 @@
+name: Reel diario Supply TCG
+
+on:
+  schedule:
+    - cron: '0 22 * * *' # 19h de Brasilia
+  workflow_dispatch:
+    inputs:
+      row:
+        description: 'Forcar um roteiro (Nº). Deixe vazio para o proximo.'
+        required: false
+      post:
+        description: 'Postar no Instagram? (sim/nao)'
+        required: false
+        default: 'sim'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: reel
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    outputs:
+      skip: ${{ steps.meta.outputs.skip }}
+      n: ${{ steps.meta.outputs.n }}
+      file: ${{ steps.meta.outputs.file }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji
+      - run: npm install --no-audit --no-fund
+      - name: Gerar video
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
+          FORCE_ROW: ${{ github.event.inputs.row }}
+        run: node scripts/run.mjs
+      - id: meta
+        run: |
+          echo "skip=$(jq -r .skip out/meta.json)" >> $GITHUB_OUTPUT
+          echo "n=$(jq -r '.n // ""' out/meta.json)" >> $GITHUB_OUTPUT
+          echo "file=$(jq -r '.file // ""' out/meta.json)" >> $GITHUB_OUTPUT
+      - name: Preparar site
+        if: steps.meta.outputs.skip == 'false'
+        run: |
+          mkdir -p site/videos
+          cp out/*.mp4 site/videos/
+          cp out/meta.json site/meta.json
+          echo "Supply TCG Reels" > site/index.html
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.meta.outputs.skip == 'false'
+        with:
+          path: site
+      - uses: actions/upload-artifact@v4
+        if: steps.meta.outputs.skip == 'false'
+        with:
+          name: video
+          path: out/*.mp4
+          retention-days: 30
+
+  deploy:
+    needs: render
+    if: needs.render.outputs.skip == 'false'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  publish:
+    needs: [render, deploy]
+    if: needs.render.outputs.skip == 'false' && github.event.inputs.post != 'nao'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enviar para o Instagram (via Make)
+        env:
+          MAKE_WEBHOOK_URL: ${{ secrets.MAKE_WEBHOOK_URL }}
+          BASE: ${{ needs.deploy.outputs.url }}
+          FILE: ${{ needs.render.outputs.file }}
+          N: ${{ needs.render.outputs.n }}
+        run: |
+          VIDEO="${BASE%/}/videos/${FILE}"
+          for i in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$VIDEO"); [ "$code" = "200" ] && break; sleep 10
+          done
+          CAPTION=$(curl -s "${BASE%/}/meta.json" | jq -r .caption)
+          jq -n --arg v "$VIDEO" --arg c "$CAPTION" --arg n "$N" '{video_url:$v, caption:$c, numero:$n}' > payload.json
+          curl -sf -X POST -H "Content-Type: application/json" --data @payload.json "$MAKE_WEBHOOK_URL"
+      - name: Marcar como postado
+        env:
+          N: ${{ needs.render.outputs.n }}
+        run: |
+          jq --arg n "$N" '. + [$n] | unique' state/posted.json > tmp.json && mv tmp.json state/posted.json
+          git config user.name "supply-bot"
+          git config user.email "supply-bot@users.noreply.github.com"
+          git add state/posted.json
+          git commit -m "Reel $N postado" && git push
