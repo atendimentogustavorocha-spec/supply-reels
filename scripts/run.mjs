@@ -11,7 +11,7 @@ const OUT = path.join(ROOT, 'out');
 fs.mkdirSync(OUT, {recursive: true});
 
 const XI = process.env.ELEVENLABS_API_KEY;
-const VOICE = process.env.VOICE_ID || 'pVSw9LrDvZwrzYvn5R1h';
+const VOICE = process.env.VOICE_ID || 'U6QXUBqqpinrUJXLsaIo';
 const SHEET = process.env.SHEET_CSV_URL || '';
 const FORCE = process.env.FORCE_ROW || '';
 const CTA = 'Quer carta boa por preço justo? Entra no grupo de leilão da Supply, o link tá na bio!';
