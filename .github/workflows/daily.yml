@@ -96,10 +96,6 @@ jobs:
             code=$(curl -s -o /dev/null -w "%{http_code}" "$VIDEO"); [ "$code" = "200" ] && break; sleep 10
           done
           CAPTION=$(curl -s "${BASE%/}/meta.json" | jq -r .caption)
-          # Instagram recusa o link do GitHub Pages: hospeda uma copia no catbox.moe
-          curl -sfL -o reel.mp4 "$VIDEO"
-          CAT=$(bash scripts/host.sh reel.mp4 || true)
-          case "$CAT" in https://*) VIDEO="$CAT";; esac
           echo "Video para o Instagram: $VIDEO"
           jq -n --arg v "$VIDEO" --arg c "$CAPTION" --arg n "$N" '{video_url:$v, caption:$c, numero:$n}' > payload.json
           curl -sf -X POST -H "Content-Type: application/json" --data @payload.json "$MAKE_WEBHOOK_URL"

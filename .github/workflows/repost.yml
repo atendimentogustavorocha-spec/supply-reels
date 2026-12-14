@@ -2,6 +2,11 @@ name: Republicar ultimo Reel
 
 on:
   workflow_dispatch:
+    inputs:
+      host:
+        description: 'Hospedagem do video (github/externo)'
+        required: false
+        default: 'github'
 
 jobs:
   repost:
@@ -15,8 +20,8 @@ jobs:
         run: |
           META=$(curl -sf "$BASE/meta.json")
           FILE=$(echo "$META" | jq -r .file); N=$(echo "$META" | jq -r .n); CAPTION=$(echo "$META" | jq -r .caption)
-          curl -sfL -o reel.mp4 "$BASE/videos/$FILE"
-          CAT=$(bash scripts/host.sh reel.mp4) || { echo "upload falhou"; exit 1; }
+          CAT="$BASE/videos/$FILE"
+          if [ "${{ github.event.inputs.host }}" = "externo" ]; then curl -sfL -o reel.mp4 "$CAT"; CAT=$(bash scripts/host.sh reel.mp4); fi
           echo "Video: $CAT"
           jq -n --arg v "$CAT" --arg c "$CAPTION" --arg n "$N" '{video_url:$v, caption:$c, numero:$n}' > payload.json
           curl -sf -X POST -H "Content-Type: application/json" --data @payload.json "$MAKE_WEBHOOK_URL"
