@@ -17,6 +17,11 @@ export type ReelProps = {
   zoomLabel: string;
   zoomStart: number;
   zoomEnd: number;
+  zoomX?: number; // ponto do detalhe na carta (0-1, da esquerda)
+  zoomY?: number; // ponto do detalhe na carta (0-1, de cima)
+  zoomW?: number; // largura do destaque (fracao da carta)
+  zoomH?: number; // altura do destaque (fracao da carta)
+  zoomScale?: number; // quanto aproxima
 };
 
 import {loadFont as loadSaira} from '@remotion/google-fonts/Saira';
@@ -94,8 +99,12 @@ const Card: React.FC<ReelProps> = (p) => {
   const zin = interpolate(t, [z1, z1 + 0.6], [0, 1], {...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1)});
   const zout = interpolate(t, [z2, z2 + 0.5], [0, 1], {...clamp, easing: Easing.bezier(0.65, 0, 0.35, 1)});
   const zoom = zin * (1 - zout);
-  scale *= 1 + zoom * 1.5;
-  tx += zoom * -330; ty += zoom * 260;
+  const W = 640, H = 876;
+  const ZS = p.zoomScale ?? 2.2;
+  const dx = ((p.zoomX ?? 0.88) - 0.5) * W, dy = ((p.zoomY ?? 0.3) - 0.5) * H;
+  scale *= 1 + zoom * (ZS - 1);
+  // leva o ponto do detalhe para o centro da tela (540, 760)
+  tx += zoom * (-ZS * dx); ty += zoom * (760 - 820 - ZS * dy);
   rotY *= 1 - zoom; rotX *= 1 - zoom;
   // info phase: card moves up & smaller
   const ip = interpolate(t, [z2 + 0.1, z2 + 0.7], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
@@ -109,12 +118,11 @@ const Card: React.FC<ReelProps> = (p) => {
   const glow = interpolate(t, [g1, g1 + 0.4, end - 0.6, end - 0.1], [0, 1, 1, 0], clamp);
   const pulse = 1 + glow * 0.03 * Math.sin(t * 10);
   scale *= pulse;
-  const W = 640, H = 876;
   const holo = ((t * 0.55) % 1.6) / 1.6;
   return (
     <AbsoluteFill style={{perspective: 2400}}>
       <div style={{position: 'absolute', left: 540 - 420, top: 820 - 520, width: 840, height: 1040, transform: `translate(${tx}px,${ty}px) scale(${scale})`, borderRadius: '50%', background: `radial-gradient(ellipse at center, rgba(255,204,0,${0.22 + glow * 0.45}) 0%, transparent 65%)`, filter: 'blur(30px)'}} />
-      <div style={{position: 'absolute', left: 540 - W / 2, top: 820 - H / 2, width: W, height: H, transformStyle: 'preserve-3d', transform: `translate(${tx}px,${ty}px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`, transformOrigin: '88% 30%'}}>
+      <div style={{position: 'absolute', left: 540 - W / 2, top: 820 - H / 2, width: W, height: H, transformStyle: 'preserve-3d', transform: `translate(${tx}px,${ty}px) rotateX(${rotX}deg) rotateY(${rotY}deg) scale(${scale})`, transformOrigin: '50% 50%'}}>
         <div style={{position: 'absolute', inset: 0, borderRadius: 26, overflow: 'hidden', backfaceVisibility: 'hidden', boxShadow: '0 40px 80px rgba(0,0,0,.7)'}}>
           <Img src={p.cartaSrc.startsWith('http') ? p.cartaSrc : staticFile(p.cartaSrc)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
           <div style={{position: 'absolute', inset: 0, background: `linear-gradient(115deg, transparent ${holo * 140 - 30}%, rgba(255,255,255,.55) ${holo * 140 - 15}%, rgba(120,220,255,.35) ${holo * 140 - 8}%, rgba(255,120,220,.3) ${holo * 140}%, transparent ${holo * 140 + 12}%)`, mixBlendMode: 'screen'}} />
@@ -124,17 +132,18 @@ const Card: React.FC<ReelProps> = (p) => {
         </div>
       </div>
       {/* zoom highlight brackets */}
-      {p.zoomLabel ? <Brackets show={zoom} t={t} label={p.zoomLabel} /> : null}
+      {p.zoomLabel ? <Brackets show={zoom} t={t} label={p.zoomLabel} w={ZS * (p.zoomW ?? 0.16) * W} h={ZS * (p.zoomH ?? 0.16) * H} /> : null}
     </AbsoluteFill>
   );
 };
 
-const Brackets: React.FC<{show: number; t: number; label: string}> = ({show, t, label}) => {
+const Brackets: React.FC<{show: number; t: number; label: string; w: number; h: number}> = ({show, t, label, w, h}) => {
   if (show < 0.85) return null;
   const k = interpolate(show, [0.85, 1], [0, 1], clamp);
   const s = 1 + Math.sin(t * 8) * 0.04;
   const L = 60, B = 10;
-  const box = {left: 430, top: 715, w: 260, h: 380};
+  const bw = Math.min(Math.max(w, 180), 960), bh = Math.min(Math.max(h, 140), 900);
+  const box = {left: 540 - bw / 2, top: 760 - bh / 2, w: bw, h: bh};
   const corner = (st: React.CSSProperties) => <div style={{position: 'absolute', width: L, height: L, borderColor: Y, borderStyle: 'solid', borderWidth: 0, filter: `drop-shadow(0 0 12px ${Y})`, ...st}} />;
   return (
     <div style={{position: 'absolute', left: box.left, top: box.top, width: box.w, height: box.h, opacity: k, transform: `scale(${(2 - k) * s})`}}>
@@ -252,7 +261,7 @@ export const Reel: React.FC<ReelProps> = (p) => {
       <Captions words={p.words} hideAfter={p.ctaStart} />
       <ProgressBar />
       <AbsoluteFill style={{background: '#fff', opacity: flash, pointerEvents: 'none'}} />
-      <Audio src={staticFile(p.audio)} />
+      {p.audio ? <Audio src={staticFile(p.audio)} /> : null}
       <Sequence from={0}><Audio src={staticFile('whoosh.mp3')} volume={0.6} /></Sequence>
       <Sequence from={12}><Audio src={staticFile('hit.mp3')} volume={0.9} /></Sequence>
       <Sequence from={zoomF}><Audio src={staticFile('whoosh.mp3')} volume={0.45} /></Sequence>
