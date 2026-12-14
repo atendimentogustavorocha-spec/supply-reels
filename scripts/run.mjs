@@ -38,7 +38,8 @@ function parseCSV(text) {
   if (cur || row.length) { row.push(cur); rows.push(row); }
   const [h, ...rest] = rows.filter((r) => r.some((x) => x.trim()));
   const idx = (name) => h.findIndex((x) => x.trim().toLowerCase().startsWith(name));
-  const col = {n: idx('n'), status: idx('status'), gancho: idx('gancho'), carta: idx('carta'), id: idx('id'), roteiro: idx('roteiro'), legenda: idx('legenda')};
+  const col = {n: idx('n'), status: idx('status'), gancho: idx('gancho'), carta: idx('carta'), id: idx('id'), roteiro: idx('roteiro'), legenda: idx('legenda'),
+    imagem: idx('imagem'), zx: idx('zoom x'), zy: idx('zoom y'), zw: idx('zoom w'), zh: idx('zoom h'), zs: idx('zoom escala'), zt: idx('zoom texto'), zp: idx('zoom palavra')};
   return rest.map((r) => Object.fromEntries(Object.entries(col).map(([k, i]) => [k, (r[i] || '').trim()])));
 }
 
@@ -54,7 +55,7 @@ async function loadRows() {
 // ---------- escolher roteiro ----------
 const posted = JSON.parse(fs.readFileSync(path.join(ROOT, 'state/posted.json'), 'utf8'));
 const rows = await loadRows();
-const valid = (r) => /^[a-z0-9.]+-[a-z0-9]+$/i.test(r.id) && r.roteiro;
+const valid = (r) => (r.imagem || /^[a-z0-9.]+-[a-z0-9]+$/i.test(r.id)) && r.roteiro;
 const row = FORCE
   ? rows.find((r) => r.n === FORCE)
   : rows.find((r) => r.status.toUpperCase() === 'OK' && valid(r) && !posted.includes(r.n));
@@ -62,11 +63,21 @@ if (!row) { console.log('Nenhum roteiro OK pendente.'); fs.writeFileSync(path.jo
 console.log(`Roteiro ${row.n}: ${row.gancho} / ${row.carta}`);
 
 // ---------- carta ----------
-const [set, num] = row.id.split('-');
-let card = await fetch(`https://images.pokemontcg.io/${set}/${num}_hires.png`);
-if (!card.ok) card = await fetch(`https://images.pokemontcg.io/${set}/${num}.png`);
-if (!card.ok) throw new Error('Imagem da carta nao encontrada para ' + row.id);
-fs.writeFileSync(path.join(PUB, 'carta.png'), Buffer.from(await card.arrayBuffer()));
+let cartaSrc = 'carta.png';
+if (row.imagem && !/^https?:/.test(row.imagem)) {
+  if (!fs.existsSync(path.join(PUB, row.imagem))) throw new Error('Imagem nao encontrada: ' + row.imagem);
+  cartaSrc = row.imagem;
+} else {
+  let card;
+  if (row.imagem) card = await fetch(row.imagem, {headers: {'User-Agent': 'Mozilla/5.0'}});
+  else {
+    const [set, num] = row.id.split('-');
+    card = await fetch(`https://images.pokemontcg.io/${set}/${num}_hires.png`);
+    if (!card.ok) card = await fetch(`https://images.pokemontcg.io/${set}/${num}.png`);
+  }
+  if (!card.ok) throw new Error('Imagem da carta nao encontrada para o roteiro ' + row.n);
+  fs.writeFileSync(path.join(PUB, 'carta.png'), Buffer.from(await card.arrayBuffer()));
+}
 
 // ---------- efeitos sonoros ----------
 if (!fs.existsSync(path.join(PUB, 'whoosh.mp3'))) {
@@ -112,12 +123,21 @@ const duration = (en[en.length - 1] ?? ctaStart + 4) + 0.8;
 const sentenceStarts = [0];
 for (let k = 1; k < words.length; k++) if (/[.!?…]$/.test(words[k - 1].w)) sentenceStarts.push(words[k].s);
 let zoomStart = sentenceStarts[1] ?? Math.min(2.6, ctaStart * 0.2);
-let zoomEnd = sentenceStarts[2] ?? zoomStart + 2.2;
-zoomEnd = Math.min(Math.max(zoomEnd, zoomStart + 1.6), zoomStart + 2.6, ctaStart - 1.5);
+// se o roteiro indica a palavra do detalhe (ex.: "bochechas"), o zoom entra exatamente nela
+if (row.zp) {
+  const alvo = row.zp.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const wz = words.find((w) => w.w.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '').startsWith(alvo));
+  if (wz) zoomStart = Math.max(1.2, wz.s - 0.2);
+}
+let zoomEnd = zoomStart + 3.0;
+zoomEnd = Math.min(zoomEnd, ctaStart - 1.5);
+if (zoomEnd < zoomStart + 1.6) zoomEnd = zoomStart + 1.6;
+const num = (v, d) => (v !== undefined && v !== '' && !isNaN(parseFloat(String(v).replace(',', '.'))) ? parseFloat(String(v).replace(',', '.')) : d);
 
 const props = {
-  gancho: row.gancho, cartaNome: row.carta, cartaSrc: 'carta.png', infoLabel: row.carta.toUpperCase(),
-  chips: [], audio: 'narracao.mp3', words, ctaStart, zoomLabel: '', zoomStart, zoomEnd, duration,
+  gancho: row.gancho, cartaNome: row.carta, cartaSrc, infoLabel: row.carta.toUpperCase(),
+  chips: [], audio: 'narracao.mp3', words, ctaStart, zoomLabel: row.zt || '', zoomStart, zoomEnd, duration,
+  zoomX: num(row.zx, 0.5) , zoomY: num(row.zy, 0.33), zoomW: num(row.zw, 0.2), zoomH: num(row.zh, 0.16), zoomScale: num(row.zs, 2.0),
 };
 fs.writeFileSync(path.join(OUT, 'props.json'), JSON.stringify(props, null, 1));
 
