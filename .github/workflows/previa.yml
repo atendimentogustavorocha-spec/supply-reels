@@ -26,7 +26,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji
+      - name: Instalar ffmpeg
+        run: |
+          sudo apt-get update -q -o Acquire::http::Timeout=20 -o Acquire::Retries=3 || true
+          for i in 1 2 3; do timeout 300 sudo apt-get install -y -q -o Acquire::http::Timeout=20 -o Acquire::Retries=3 ffmpeg fonts-noto-color-emoji && break; echo "tentativa $i falhou"; sleep 5; done
+          ffmpeg -version | head -1
       - run: npm install --no-audit --no-fund
       - name: Gerar video
         env:
