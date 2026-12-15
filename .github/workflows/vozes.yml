@@ -26,6 +26,14 @@ jobs:
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
         run: node scripts/vozes.mjs
+      - name: Manter a previa atual no site
+        run: |
+          B=https://atendimentogustavorocha-spec.github.io/supply-reels
+          mkdir -p site/videos
+          curl -sf "$B/previa.html" -o site/previa.html || true
+          V=$(grep -o "videos/[^']*mp4" site/previa.html | head -1)
+          [ -n "$V" ] && curl -sf "$B/$V" -o "site/$V" || true
+          ls -R site
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
