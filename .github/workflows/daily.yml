@@ -2,7 +2,7 @@ name: Reel diario Supply TCG
 
 on:
   schedule:
-    - cron: '0 22 * * *' # 19h de Brasilia
+    - cron: '7 22 * * *' # ~19h de Brasilia (minuto 7 evita a fila do GitHub)
   workflow_dispatch:
     inputs:
       row:
@@ -31,16 +31,28 @@ jobs:
       file: ${{ steps.meta.outputs.file }}
     steps:
       - uses: actions/checkout@v4
+      - name: Ja postou hoje?
+        id: check
+        run: |
+          HOJE=$(TZ=America/Sao_Paulo date +%F)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(cat state/last.txt 2>/dev/null)" = "$HOJE" ]; then
+            echo "Ja houve post hoje ($HOJE), pulando."; echo "skip=true" >> $GITHUB_OUTPUT
+            mkdir -p out; echo '{"skip":true}' > out/meta.json
+          fi
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.skip != 'true'
         with:
           node-version: 22
       - name: Instalar ffmpeg
+        if: steps.check.outputs.skip != 'true'
         run: |
           sudo apt-get update -q -o Acquire::http::Timeout=20 -o Acquire::Retries=3 || true
           for i in 1 2 3; do timeout 300 sudo apt-get install -y -q -o Acquire::http::Timeout=20 -o Acquire::Retries=3 ffmpeg fonts-noto-color-emoji && break; echo "tentativa $i falhou"; sleep 5; done
           ffmpeg -version | head -1
       - run: npm install --no-audit --no-fund
+        if: steps.check.outputs.skip != 'true'
       - name: Gerar video
+        if: steps.check.outputs.skip != 'true'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}
@@ -108,7 +120,8 @@ jobs:
           N: ${{ needs.render.outputs.n }}
         run: |
           jq --arg n "$N" '. + [$n] | unique' state/posted.json > tmp.json && mv tmp.json state/posted.json
+          TZ=America/Sao_Paulo date +%F > state/last.txt
           git config user.name "supply-bot"
           git config user.email "supply-bot@users.noreply.github.com"
-          git add state/posted.json
+          git add state/posted.json state/last.txt
           git commit -m "Reel $N postado" && git push
