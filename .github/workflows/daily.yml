@@ -3,6 +3,8 @@ name: Reel diario Supply TCG
 on:
   schedule:
     - cron: '7 22 * * *' # ~19h de Brasilia (minuto 7 evita a fila do GitHub)
+    - cron: '41 22 * * *' # reserva, caso o GitHub pule o horario principal
+    - cron: '23 23 * * *' # reserva 2
   workflow_dispatch:
     inputs:
       row:
