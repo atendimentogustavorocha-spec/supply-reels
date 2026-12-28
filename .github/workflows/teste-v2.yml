@@ -1,0 +1,35 @@
+name: Teste V2 (sem postar)
+on:
+  workflow_dispatch:
+    inputs:
+      row:
+        description: 'Nº do roteiro'
+        required: true
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Instalar ffmpeg
+        run: |
+          sudo apt-get update -q -o Acquire::http::Timeout=20 -o Acquire::Retries=3 || true
+          for i in 1 2 3; do timeout 300 sudo apt-get install -y -q ffmpeg fonts-noto-color-emoji && break; sleep 5; done
+      - run: npm install --no-audit --no-fund
+      - name: Gerar video
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FORCE_ROW: ${{ github.event.inputs.row }}
+        run: node scripts/run.mjs
+      - name: Guardar no branch previas
+        run: |
+          mkdir -p /tmp/p && cp out/*.mp4 out/props.json public/narracao.mp3 /tmp/p/
+          git config user.name supply-bot; git config user.email supply-bot@users.noreply.github.com
+          git checkout --orphan previas-${{ github.event.inputs.row }}
+          git rm -rq --cached . ; rm -rf ./* .github
+          cp /tmp/p/* .
+          git add -A; git commit -qm "previa ${{ github.event.inputs.row }}"; git push -f origin HEAD:previas-${{ github.event.inputs.row }}
