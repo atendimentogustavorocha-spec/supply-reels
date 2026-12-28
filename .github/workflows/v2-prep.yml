@@ -1,0 +1,39 @@
+name: V2 preparar (transcricao + imagens)
+on:
+  workflow_dispatch:
+    inputs:
+      audio:
+        description: 'arquivo em v2/audio (sem extensao)'
+        required: true
+      cards:
+        description: 'ids pokemontcg separados por virgula'
+        required: true
+permissions:
+  contents: write
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transcrever (ElevenLabs Scribe)
+        env:
+          XI: ${{ secrets.ELEVENLABS_API_KEY }}
+        run: |
+          A=$(ls v2/audio/${{ github.event.inputs.audio }}.* | grep -v json | head -1)
+          curl -s -X POST https://api.elevenlabs.io/v1/speech-to-text -H "xi-api-key: $XI" \
+            -F model_id=scribe_v1 -F language_code=por -F timestamps_granularity=word -F tag_audio_events=true \
+            -F "file=@$A" -o v2/audio/${{ github.event.inputs.audio }}.json
+          head -c 600 v2/audio/${{ github.event.inputs.audio }}.json; echo
+      - name: Baixar cartas
+        run: |
+          mkdir -p v2/cartas
+          for id in $(echo "${{ github.event.inputs.cards }}" | tr ',' ' '); do
+            set=${id%-*}; n=${id##*-}
+            curl -s "https://api.pokemontcg.io/v2/cards/$id" | python3 -c "import json,sys;d=json.load(sys.stdin)['data'];print(d['id'],'|',d['name'],'|',d['set']['name'],'|',d.get('rarity'),'|',d.get('artist'))" || echo "api falhou $id"
+            curl -sf "https://images.pokemontcg.io/$set/${n}_hires.png" -o v2/cartas/$id.png && echo ok $id
+          done
+          ls -la v2/cartas
+      - name: Salvar no repo
+        run: |
+          git config user.name supply-bot; git config user.email supply-bot@users.noreply.github.com
+          git add v2 && git commit -m "v2 prep ${{ github.event.inputs.audio }}" && git push
