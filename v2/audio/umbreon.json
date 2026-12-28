@@ -1,1 +1,617 @@
-{"detail":{"type":"authentication_error","code":"unauthorized","message":"The API key you used is missing the permission speech_to_text to execute this operation.","status":"missing_permissions","request_id":"c0365db3ade9afbd1f3093c8779c6e12"}}
+{
+ "text": "Para tudo! Essa aqui é a carta que todo colecionador moderno quer e quase ninguém consegue. Esse é o Umbro VMAX, de arte alternativa, de Evolving Skies. A galera chama muito de Umbro por causa dessa lua zona aqui, grande atrás dela. Sério, olha essa arte, isso não é uma carta, isso é quase um quadro, uma pintura. Se um dia ela aparecer no nosso leilão, eu tenho certeza absoluta que vai ser uma guerra absurda. E se você quiser participar, manda a grupa aqui embaixo, ou no meu direct, que eu te mando diretamente o link para você entrar nessa batalha.",
+ "words": [
+  {
+   "text": "Para",
+   "start": 6.92,
+   "end": 7.48,
+   "p": 0.39
+  },
+  {
+   "text": "tudo!",
+   "start": 7.48,
+   "end": 8.04,
+   "p": 0.86
+  },
+  {
+   "text": "Essa",
+   "start": 8.64,
+   "end": 8.86,
+   "p": 0.88
+  },
+  {
+   "text": "aqui",
+   "start": 8.86,
+   "end": 9.08,
+   "p": 0.9
+  },
+  {
+   "text": "é",
+   "start": 9.08,
+   "end": 9.18,
+   "p": 0.93
+  },
+  {
+   "text": "a",
+   "start": 9.18,
+   "end": 9.28,
+   "p": 0.99
+  },
+  {
+   "text": "carta",
+   "start": 9.28,
+   "end": 9.4,
+   "p": 0.98
+  },
+  {
+   "text": "que",
+   "start": 9.4,
+   "end": 9.8,
+   "p": 0.98
+  },
+  {
+   "text": "todo",
+   "start": 9.8,
+   "end": 10.08,
+   "p": 0.99
+  },
+  {
+   "text": "colecionador",
+   "start": 10.08,
+   "end": 10.7,
+   "p": 1.0
+  },
+  {
+   "text": "moderno",
+   "start": 10.7,
+   "end": 11.48,
+   "p": 0.99
+  },
+  {
+   "text": "quer",
+   "start": 11.48,
+   "end": 11.76,
+   "p": 0.98
+  },
+  {
+   "text": "e",
+   "start": 11.76,
+   "end": 12.08,
+   "p": 0.72
+  },
+  {
+   "text": "quase",
+   "start": 12.08,
+   "end": 12.48,
+   "p": 0.96
+  },
+  {
+   "text": "ninguém",
+   "start": 12.48,
+   "end": 12.76,
+   "p": 0.99
+  },
+  {
+   "text": "consegue.",
+   "start": 12.76,
+   "end": 13.3,
+   "p": 1.0
+  },
+  {
+   "text": "Esse",
+   "start": 13.88,
+   "end": 14.0,
+   "p": 0.92
+  },
+  {
+   "text": "é",
+   "start": 14.0,
+   "end": 14.12,
+   "p": 1.0
+  },
+  {
+   "text": "o",
+   "start": 14.12,
+   "end": 14.24,
+   "p": 0.96
+  },
+  {
+   "text": "Umbro",
+   "start": 14.24,
+   "end": 14.38,
+   "p": 0.5
+  },
+  {
+   "text": "VMAX,",
+   "start": 14.38,
+   "end": 15.08,
+   "p": 0.88
+  },
+  {
+   "text": "de",
+   "start": 15.34,
+   "end": 15.44,
+   "p": 0.99
+  },
+  {
+   "text": "arte",
+   "start": 15.44,
+   "end": 15.66,
+   "p": 0.87
+  },
+  {
+   "text": "alternativa,",
+   "start": 15.66,
+   "end": 16.38,
+   "p": 1.0
+  },
+  {
+   "text": "de",
+   "start": 17.08,
+   "end": 17.3,
+   "p": 0.97
+  },
+  {
+   "text": "Evolving",
+   "start": 17.3,
+   "end": 17.76,
+   "p": 0.72
+  },
+  {
+   "text": "Skies.",
+   "start": 17.76,
+   "end": 18.4,
+   "p": 0.95
+  },
+  {
+   "text": "A",
+   "start": 18.74,
+   "end": 18.88,
+   "p": 0.99
+  },
+  {
+   "text": "galera",
+   "start": 18.88,
+   "end": 19.12,
+   "p": 0.99
+  },
+  {
+   "text": "chama",
+   "start": 19.12,
+   "end": 19.4,
+   "p": 0.99
+  },
+  {
+   "text": "muito",
+   "start": 19.4,
+   "end": 19.7,
+   "p": 0.99
+  },
+  {
+   "text": "de",
+   "start": 19.7,
+   "end": 19.88,
+   "p": 0.99
+  },
+  {
+   "text": "Umbro",
+   "start": 19.88,
+   "end": 20.26,
+   "p": 0.83
+  },
+  {
+   "text": "por",
+   "start": 20.26,
+   "end": 20.6,
+   "p": 0.62
+  },
+  {
+   "text": "causa",
+   "start": 20.6,
+   "end": 20.84,
+   "p": 1.0
+  },
+  {
+   "text": "dessa",
+   "start": 20.84,
+   "end": 21.14,
+   "p": 0.78
+  },
+  {
+   "text": "lua",
+   "start": 21.14,
+   "end": 21.46,
+   "p": 0.93
+  },
+  {
+   "text": "zona",
+   "start": 21.46,
+   "end": 21.72,
+   "p": 0.45
+  },
+  {
+   "text": "aqui,",
+   "start": 21.72,
+   "end": 21.94,
+   "p": 0.75
+  },
+  {
+   "text": "grande",
+   "start": 22.22,
+   "end": 22.5,
+   "p": 0.62
+  },
+  {
+   "text": "atrás",
+   "start": 22.5,
+   "end": 22.86,
+   "p": 0.7
+  },
+  {
+   "text": "dela.",
+   "start": 22.86,
+   "end": 23.18,
+   "p": 0.99
+  },
+  {
+   "text": "Sério,",
+   "start": 23.98,
+   "end": 24.3,
+   "p": 0.93
+  },
+  {
+   "text": "olha",
+   "start": 24.54,
+   "end": 24.68,
+   "p": 0.99
+  },
+  {
+   "text": "essa",
+   "start": 24.68,
+   "end": 24.84,
+   "p": 0.99
+  },
+  {
+   "text": "arte,",
+   "start": 24.84,
+   "end": 25.1,
+   "p": 0.99
+  },
+  {
+   "text": "isso",
+   "start": 25.2,
+   "end": 25.42,
+   "p": 0.95
+  },
+  {
+   "text": "não",
+   "start": 25.42,
+   "end": 25.56,
+   "p": 0.98
+  },
+  {
+   "text": "é",
+   "start": 25.56,
+   "end": 25.64,
+   "p": 0.99
+  },
+  {
+   "text": "uma",
+   "start": 25.64,
+   "end": 25.78,
+   "p": 0.99
+  },
+  {
+   "text": "carta,",
+   "start": 25.78,
+   "end": 26.06,
+   "p": 0.99
+  },
+  {
+   "text": "isso",
+   "start": 26.22,
+   "end": 26.34,
+   "p": 0.87
+  },
+  {
+   "text": "é",
+   "start": 26.34,
+   "end": 26.54,
+   "p": 0.48
+  },
+  {
+   "text": "quase",
+   "start": 26.54,
+   "end": 26.92,
+   "p": 0.9
+  },
+  {
+   "text": "um",
+   "start": 26.92,
+   "end": 27.3,
+   "p": 0.99
+  },
+  {
+   "text": "quadro,",
+   "start": 27.3,
+   "end": 27.7,
+   "p": 0.99
+  },
+  {
+   "text": "uma",
+   "start": 27.72,
+   "end": 27.86,
+   "p": 0.99
+  },
+  {
+   "text": "pintura.",
+   "start": 27.86,
+   "end": 28.36,
+   "p": 1.0
+  },
+  {
+   "text": "Se",
+   "start": 28.36,
+   "end": 28.96,
+   "p": 0.72
+  },
+  {
+   "text": "um",
+   "start": 28.96,
+   "end": 29.14,
+   "p": 0.98
+  },
+  {
+   "text": "dia",
+   "start": 29.14,
+   "end": 29.26,
+   "p": 1.0
+  },
+  {
+   "text": "ela",
+   "start": 29.26,
+   "end": 29.48,
+   "p": 0.9
+  },
+  {
+   "text": "aparecer",
+   "start": 29.48,
+   "end": 29.68,
+   "p": 1.0
+  },
+  {
+   "text": "no",
+   "start": 29.68,
+   "end": 29.84,
+   "p": 0.97
+  },
+  {
+   "text": "nosso",
+   "start": 29.84,
+   "end": 30.0,
+   "p": 0.99
+  },
+  {
+   "text": "leilão,",
+   "start": 30.0,
+   "end": 30.22,
+   "p": 0.91
+  },
+  {
+   "text": "eu",
+   "start": 30.38,
+   "end": 30.38,
+   "p": 0.71
+  },
+  {
+   "text": "tenho",
+   "start": 30.38,
+   "end": 30.46,
+   "p": 1.0
+  },
+  {
+   "text": "certeza",
+   "start": 30.46,
+   "end": 30.9,
+   "p": 0.99
+  },
+  {
+   "text": "absoluta",
+   "start": 30.9,
+   "end": 31.52,
+   "p": 0.98
+  },
+  {
+   "text": "que",
+   "start": 31.52,
+   "end": 31.58,
+   "p": 0.96
+  },
+  {
+   "text": "vai",
+   "start": 31.58,
+   "end": 31.76,
+   "p": 0.99
+  },
+  {
+   "text": "ser",
+   "start": 31.76,
+   "end": 31.88,
+   "p": 1.0
+  },
+  {
+   "text": "uma",
+   "start": 31.88,
+   "end": 32.1,
+   "p": 1.0
+  },
+  {
+   "text": "guerra",
+   "start": 32.1,
+   "end": 32.42,
+   "p": 0.97
+  },
+  {
+   "text": "absurda.",
+   "start": 32.42,
+   "end": 33.5,
+   "p": 0.99
+  },
+  {
+   "text": "E",
+   "start": 33.98,
+   "end": 34.12,
+   "p": 0.91
+  },
+  {
+   "text": "se",
+   "start": 34.12,
+   "end": 34.28,
+   "p": 0.97
+  },
+  {
+   "text": "você",
+   "start": 34.28,
+   "end": 34.54,
+   "p": 1.0
+  },
+  {
+   "text": "quiser",
+   "start": 34.54,
+   "end": 34.74,
+   "p": 1.0
+  },
+  {
+   "text": "participar,",
+   "start": 34.74,
+   "end": 35.26,
+   "p": 1.0
+  },
+  {
+   "text": "manda",
+   "start": 35.62,
+   "end": 35.76,
+   "p": 0.9
+  },
+  {
+   "text": "a",
+   "start": 35.76,
+   "end": 35.92,
+   "p": 0.77
+  },
+  {
+   "text": "grupa",
+   "start": 35.92,
+   "end": 36.2,
+   "p": 0.65
+  },
+  {
+   "text": "aqui",
+   "start": 36.2,
+   "end": 36.32,
+   "p": 0.95
+  },
+  {
+   "text": "embaixo,",
+   "start": 36.32,
+   "end": 36.82,
+   "p": 0.75
+  },
+  {
+   "text": "ou",
+   "start": 37.06,
+   "end": 37.24,
+   "p": 0.97
+  },
+  {
+   "text": "no",
+   "start": 37.24,
+   "end": 37.36,
+   "p": 0.98
+  },
+  {
+   "text": "meu",
+   "start": 37.36,
+   "end": 37.48,
+   "p": 1.0
+  },
+  {
+   "text": "direct,",
+   "start": 37.48,
+   "end": 37.88,
+   "p": 0.77
+  },
+  {
+   "text": "que",
+   "start": 38.32,
+   "end": 38.44,
+   "p": 0.98
+  },
+  {
+   "text": "eu",
+   "start": 38.44,
+   "end": 38.56,
+   "p": 0.99
+  },
+  {
+   "text": "te",
+   "start": 38.56,
+   "end": 38.76,
+   "p": 0.99
+  },
+  {
+   "text": "mando",
+   "start": 38.76,
+   "end": 39.24,
+   "p": 1.0
+  },
+  {
+   "text": "diretamente",
+   "start": 39.24,
+   "end": 39.94,
+   "p": 1.0
+  },
+  {
+   "text": "o",
+   "start": 39.94,
+   "end": 40.08,
+   "p": 0.98
+  },
+  {
+   "text": "link",
+   "start": 40.08,
+   "end": 40.44,
+   "p": 0.99
+  },
+  {
+   "text": "para",
+   "start": 40.44,
+   "end": 40.84,
+   "p": 0.32
+  },
+  {
+   "text": "você",
+   "start": 40.84,
+   "end": 41.14,
+   "p": 0.99
+  },
+  {
+   "text": "entrar",
+   "start": 41.14,
+   "end": 41.64,
+   "p": 1.0
+  },
+  {
+   "text": "nessa",
+   "start": 41.64,
+   "end": 42.08,
+   "p": 0.97
+  },
+  {
+   "text": "batalha.",
+   "start": 42.08,
+   "end": 42.68,
+   "p": 1.0
+  }
+ ]
+}
