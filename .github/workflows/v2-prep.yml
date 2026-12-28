@@ -7,7 +7,7 @@ on:
         required: true
       cards:
         description: 'ids pokemontcg separados por virgula'
-        required: true
+        required: false
 permissions:
   contents: write
 jobs:
@@ -15,18 +15,28 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Transcrever (ElevenLabs Scribe)
-        env:
-          XI: ${{ secrets.ELEVENLABS_API_KEY }}
+      - name: Transcrever (Whisper no runner)
         run: |
+          pip install -q faster-whisper
           A=$(ls v2/audio/${{ github.event.inputs.audio }}.* | grep -v json | head -1)
-          curl -s -X POST https://api.elevenlabs.io/v1/speech-to-text -H "xi-api-key: $XI" \
-            -F model_id=scribe_v1 -F language_code=por -F timestamps_granularity=word -F tag_audio_events=true \
-            -F "file=@$A" -o v2/audio/${{ github.event.inputs.audio }}.json
-          head -c 600 v2/audio/${{ github.event.inputs.audio }}.json; echo
+          python3 - "$A" v2/audio/${{ github.event.inputs.audio }}.json <<'PY'
+          import sys, json
+          from faster_whisper import WhisperModel
+          m = WhisperModel('medium', device='cpu', compute_type='int8')
+          segs, info = m.transcribe(sys.argv[1], language='pt', word_timestamps=True, vad_filter=False, beam_size=5)
+          words = []
+          text = ''
+          for s in segs:
+              text += s.text
+              for w in s.words:
+                  words.append({'text': w.word.strip(), 'start': round(w.start, 3), 'end': round(w.end, 3), 'p': round(w.probability, 2)})
+          json.dump({'text': text.strip(), 'words': words}, open(sys.argv[2], 'w'), ensure_ascii=False, indent=1)
+          print(text)
+          PY
       - name: Baixar cartas
         run: |
           mkdir -p v2/cartas
+          [ -z "${{ github.event.inputs.cards }}" ] && exit 0
           for id in $(echo "${{ github.event.inputs.cards }}" | tr ',' ' '); do
             set=${id%-*}; n=${id##*-}
             curl -s "https://api.pokemontcg.io/v2/cards/$id" | python3 -c "import json,sys;d=json.load(sys.stdin)['data'];print(d['id'],'|',d['name'],'|',d['set']['name'],'|',d.get('rarity'),'|',d.get('artist'))" || echo "api falhou $id"
