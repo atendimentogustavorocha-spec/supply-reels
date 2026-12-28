@@ -274,7 +274,7 @@ const CTA: React.FC<{p: V2Props}> = ({p}) => {
   const btn = spring({frame: f - Math.round((c.from + 4) * FPS), fps: FPS, config: {damping: 8, stiffness: 200}});
   const pulse = 1 + Math.max(0, Math.sin(f / 5)) * 0.05;
   return (
-    <AbsoluteFill style={{clipPath: `circle(${k * 150}% at 50% 60%)`}}>
+    <AbsoluteFill style={k < 0.995 ? {clipPath: `circle(${k * 150}% at 50% 60%)`} : {}}>
       <AbsoluteFill style={{background: `radial-gradient(circle at 50% 40%, ${p.theme.bg2}, ${p.theme.bg1} 70%)`}} />
       <div style={{position: 'absolute', top: 330, left: 0, right: 0, textAlign: 'center', fontFamily: ANTON, fontSize: 150, lineHeight: 0.95, color: '#fff', WebkitTextStroke: '12px #000', paintOrder: 'stroke fill', textShadow: '0 10px 0 #000'}}>
         {c.line1}<br /><span style={{color: p.theme.accent}}>{c.line2}</span>

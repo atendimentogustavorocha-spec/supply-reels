@@ -17,7 +17,7 @@ if (mode === 'stills') {
     console.log('still', s);
   }
 } else {
-  await renderMedia({composition: comp, serveUrl, codec: 'h264', inputProps: spec, outputLocation: path.join(ROOT, `out/${name}.mp4`), crf: 20, x264Preset: 'veryfast', concurrency: 2, browserExecutable,
+  await renderMedia({composition: comp, serveUrl, codec: 'h264', inputProps: spec, outputLocation: path.join(ROOT, `out/${name}.mp4`), crf: 20, x264Preset: 'veryfast', concurrency: parseInt(process.env.CONC || '1'), browserExecutable, chromiumOptions: {gl: process.env.GL || 'swangle'}, frameRange: process.env.FR ? process.env.FR.split('-').map(Number) : undefined,
     onProgress: ({progress}) => { if (Math.round(progress * 100) % 10 === 0) process.stdout.write(`\r${Math.round(progress * 100)}%`); }});
   console.log('\nok');
 }

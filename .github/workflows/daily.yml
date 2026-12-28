@@ -39,20 +39,30 @@ jobs:
             echo "Ja houve post hoje ($HOJE), pulando."; echo "skip=true" >> $GITHUB_OUTPUT
             mkdir -p out; echo '{"skip":true}' > out/meta.json
           fi
+      - name: Video gravado na fila de hoje?
+        id: fila
+        if: steps.check.outputs.skip != 'true' && github.event.inputs.row == ''
+        run: |
+          HOJE=$(TZ=America/Sao_Paulo date +%F)
+          if [ -f "v2/fila/$HOJE.mp4" ]; then
+            mkdir -p out; cp "v2/fila/$HOJE.mp4" "out/fila-$HOJE.mp4"
+            jq -n --arg f "fila-$HOJE.mp4" --arg n "fila-$HOJE" --rawfile c "v2/fila/$HOJE.txt" '{skip:false, n:$n, file:$f, caption:$c}' > out/meta.json
+            echo "usar=true" >> $GITHUB_OUTPUT; echo "Usando video da fila: $HOJE"
+          fi
       - uses: actions/setup-node@v4
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && steps.fila.outputs.usar != 'true'
         with:
           node-version: 22
       - name: Instalar ffmpeg
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && steps.fila.outputs.usar != 'true'
         run: |
           sudo apt-get update -q -o Acquire::http::Timeout=20 -o Acquire::Retries=3 || true
           for i in 1 2 3; do timeout 300 sudo apt-get install -y -q -o Acquire::http::Timeout=20 -o Acquire::Retries=3 ffmpeg fonts-noto-color-emoji && break; echo "tentativa $i falhou"; sleep 5; done
           ffmpeg -version | head -1
       - run: npm install --no-audit --no-fund
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && steps.fila.outputs.usar != 'true'
       - name: Gerar video
-        if: steps.check.outputs.skip != 'true'
+        if: steps.check.outputs.skip != 'true' && steps.fila.outputs.usar != 'true'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           SHEET_CSV_URL: ${{ vars.SHEET_CSV_URL }}

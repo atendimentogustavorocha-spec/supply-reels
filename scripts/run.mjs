@@ -4,6 +4,7 @@ import path from 'node:path';
 import {execSync} from 'node:child_process';
 import {bundle} from '@remotion/bundler';
 import {renderMedia, selectComposition} from '@remotion/renderer';
+import {buildSpec} from './v2spec.mjs';
 
 const ROOT = process.cwd();
 const PUB = path.join(ROOT, 'public');
@@ -14,8 +15,12 @@ const XI = process.env.ELEVENLABS_API_KEY;
 const VOICE = process.env.VOICE_ID || '4za2kOXGgUd57HRSQ1fn';
 const SHEET = process.env.SHEET_CSV_URL || '';
 const FORCE = process.env.FORCE_ROW || '';
-const CTA = 'Quer carta boa por preço justo? Entra no grupo de leilão da Supply, o link tá na bio!';
-const FOOTER = '\n\n🔥 Leilão toda semana no nosso grupo do WhatsApp. Link na bio!\n#pokemontcg #pokemon #tcg #colecionador #supplytcg';
+const STYLE = process.env.STYLE || 'v2';
+const SPEED = parseFloat(process.env.VOICE_SPEED || '1.1');
+const CTA = STYLE === 'v2'
+  ? 'E aí, quer carta boa por preço justo? Toda semana tem leilão no grupo da Supply! Manda GRUPO no direct que eu te mando o link!'
+  : 'Quer carta boa por preço justo? Entra no grupo de leilão da Supply, o link tá na bio!';
+const FOOTER = '\n\n🔥 Leilão toda semana no nosso grupo do WhatsApp. Manda GRUPO no direct que a gente te passa o link!\n#pokemontcg #pokemon #tcg #colecionador #supplytcg';
 
 if (!XI) throw new Error('Falta o segredo ELEVENLABS_API_KEY');
 
@@ -100,6 +105,52 @@ for (const model of models) {
 }
 if (!tts) throw new Error('Nao foi possivel gerar a voz');
 fs.writeFileSync(path.join(PUB, 'narracao.mp3'), Buffer.from(tts.audio_base64, 'base64'));
+
+
+if (STYLE === 'v2') {
+  // acelera a voz (mesmo tom) e ajusta os tempos
+  if (SPEED !== 1) {
+    execSync(`ffmpeg -v error -y -i ${PUB}/narracao.mp3 -af atempo=${SPEED} -b:a 160k ${PUB}/narracao_r.mp3 && mv ${PUB}/narracao_r.mp3 ${PUB}/narracao.mp3`);
+  }
+  const a = tts.alignment;
+  const ch = a.characters, s0 = a.character_start_times_seconds, e0 = a.character_end_times_seconds;
+  const ctaCh = text.length - CTA.length;
+  const W = []; let ctaIdx = -1; let j = 0;
+  while (j < ch.length) {
+    while (j < ch.length && /\s/.test(ch[j])) j++;
+    if (j >= ch.length) break;
+    if (ctaIdx < 0 && j >= ctaCh) ctaIdx = W.length;
+    const s = s0[j]; let w = ''; let e = e0[j];
+    while (j < ch.length && !/\s/.test(ch[j])) { w += ch[j]; e = e0[j]; j++; }
+    W.push({text: w, start: Math.max(0, s / SPEED), end: e / SPEED});
+  }
+  if (ctaIdx < 0) ctaIdx = W.length;
+  const dur = W[W.length - 1].end + 0.9;
+  const sStarts = [];
+  for (let k = 1; k < ctaIdx; k++) if (/[.!?…]$/.test(W[k - 1].text)) sStarts.push(W[k].start);
+  const ctaT = W[ctaIdx]?.start ?? dur - 4;
+  let zs = sStarts[0] ?? ctaT * 0.35;
+  if (row.zp) {
+    const alvo = row.zp.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const wz = W.slice(0, ctaIdx).find((w) => w.text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '').startsWith(alvo));
+    if (wz) zs = Math.max(1.6, wz.start - 0.15);
+  }
+  zs = Math.max(1.8, zs);
+  let ze = Math.min(zs + 2.8, ctaT - 1.2); if (ze < zs + 1.5) ze = zs + 1.5;
+  const nz = (v, d) => (v !== undefined && v !== '' && !isNaN(parseFloat(String(v).replace(',', '.'))) ? parseFloat(String(v).replace(',', '.')) : d);
+  const zw = nz(row.zw, 0.2), zh = nz(row.zh, 0.16);
+  const spec = buildSpec({row, words: W, ctaIdx, duration: dur, cartaSrc,
+    zoom: {x: nz(row.zx, 0.5), y: nz(row.zy, 0.33), s: nz(row.zs, 2.0), r: Math.max(zw, zh) * 0.6, text: row.zt || '', start: zs, end: ze}});
+  fs.writeFileSync(path.join(OUT, 'props.json'), JSON.stringify(spec, null, 1));
+  const serveUrl = await bundle({entryPoint: path.join(ROOT, 'src/index-v2.ts'), publicDir: PUB});
+  const composition = await selectComposition({serveUrl, id: 'ReelV2', inputProps: spec});
+  const file = `reel-${new Date().toISOString().slice(0, 10)}-${row.n}.mp4`;
+  await renderMedia({composition, serveUrl, codec: 'h264', crf: 20, x264Preset: 'medium', concurrency: 1, inputProps: spec, outputLocation: path.join(OUT, file)});
+  const caption = `${row.legenda}${FOOTER}`;
+  fs.writeFileSync(path.join(OUT, 'meta.json'), JSON.stringify({skip: false, n: row.n, file, caption}));
+  console.log('Pronto (V2):', file);
+  process.exit(0);
+}
 
 const al = tts.alignment;
 const chars = al.characters, st = al.character_start_times_seconds, en = al.character_end_times_seconds;
