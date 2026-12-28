@@ -22,8 +22,11 @@ jobs:
           python3 - "$A" v2/audio/${{ github.event.inputs.audio }}.json <<'PY'
           import sys, json
           from faster_whisper import WhisperModel
+          import subprocess, numpy as np
+          raw = subprocess.run(['ffmpeg','-v','error','-i',sys.argv[1],'-f','f32le','-ac','1','-ar','16000','-'], capture_output=True, check=True).stdout
+          audio = np.frombuffer(raw, np.float32)
           m = WhisperModel('medium', device='cpu', compute_type='int8')
-          segs, info = m.transcribe(sys.argv[1], language='pt', word_timestamps=True, vad_filter=False, beam_size=5)
+          segs, info = m.transcribe(audio, language='pt', word_timestamps=True, vad_filter=False, beam_size=5)
           words = []
           text = ''
           for s in segs:
@@ -36,6 +39,7 @@ jobs:
       - name: Baixar cartas
         run: |
           mkdir -p v2/cartas
+          curl -sf https://supplytcg.com.br/img/logo-rodape.png -o v2/logo.png && echo logo ok || true
           [ -z "${{ github.event.inputs.cards }}" ] && exit 0
           for id in $(echo "${{ github.event.inputs.cards }}" | tr ',' ' '); do
             set=${id%-*}; n=${id##*-}
@@ -43,6 +47,7 @@ jobs:
             curl -sf "https://images.pokemontcg.io/$set/${n}_hires.png" -o v2/cartas/$id.png && echo ok $id
           done
           ls -la v2/cartas
+          curl -sf https://supplytcg.com.br/img/logo-rodape.png -o v2/logo.png && echo logo ok || true
       - name: Salvar no repo
         run: |
           git config user.name supply-bot; git config user.email supply-bot@users.noreply.github.com
