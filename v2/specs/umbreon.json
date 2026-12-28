@@ -1,0 +1,1000 @@
+{
+ "duration": 35.7,
+ "theme": {
+  "bg1": "#0c0820",
+  "bg2": "#2b1760",
+  "accent": "#FFD23F",
+  "accent2": "#3FD7FF"
+ },
+ "banner": "A CARTA MAIS DESEJADA DO MODERNO",
+ "card": {
+  "src": "v2/swsh7-215.png",
+  "source": "Umbreon VMAX 215/203 · Evolving Skies · Ilus. Keiichiro Ito"
+ },
+ "audio": "v2/umbreon_voz.m4a",
+ "words": [
+  {
+   "text": "Para",
+   "start": 0.12,
+   "end": 0.68
+  },
+  {
+   "text": "tudo!",
+   "start": 0.68,
+   "end": 1.24
+  },
+  {
+   "text": "Essa",
+   "start": 1.64,
+   "end": 1.86
+  },
+  {
+   "text": "aqui",
+   "start": 1.86,
+   "end": 2.08
+  },
+  {
+   "text": "é",
+   "start": 2.08,
+   "end": 2.18
+  },
+  {
+   "text": "a",
+   "start": 2.18,
+   "end": 2.28
+  },
+  {
+   "text": "carta",
+   "start": 2.28,
+   "end": 2.4
+  },
+  {
+   "text": "que",
+   "start": 2.4,
+   "end": 2.8
+  },
+  {
+   "text": "todo",
+   "start": 2.8,
+   "end": 3.08
+  },
+  {
+   "text": "colecionador",
+   "start": 3.08,
+   "end": 3.7
+  },
+  {
+   "text": "moderno",
+   "start": 3.7,
+   "end": 4.48
+  },
+  {
+   "text": "quer",
+   "start": 4.48,
+   "end": 4.76
+  },
+  {
+   "text": "e",
+   "start": 4.76,
+   "end": 5.08
+  },
+  {
+   "text": "quase",
+   "start": 5.08,
+   "end": 5.48
+  },
+  {
+   "text": "ninguém",
+   "start": 5.48,
+   "end": 5.76
+  },
+  {
+   "text": "consegue.",
+   "start": 5.76,
+   "end": 6.3
+  },
+  {
+   "text": "Esse",
+   "start": 6.7,
+   "end": 6.82
+  },
+  {
+   "text": "é",
+   "start": 6.82,
+   "end": 6.94
+  },
+  {
+   "text": "o",
+   "start": 6.94,
+   "end": 7.06
+  },
+  {
+   "text": "Umbreon",
+   "start": 7.06,
+   "end": 7.2
+  },
+  {
+   "text": "VMAX,",
+   "start": 7.2,
+   "end": 7.9
+  },
+  {
+   "text": "de",
+   "start": 8.16,
+   "end": 8.26
+  },
+  {
+   "text": "arte",
+   "start": 8.26,
+   "end": 8.48
+  },
+  {
+   "text": "alternativa,",
+   "start": 8.48,
+   "end": 9.2
+  },
+  {
+   "text": "de",
+   "start": 9.6,
+   "end": 9.82
+  },
+  {
+   "text": "Evolving",
+   "start": 9.82,
+   "end": 10.28
+  },
+  {
+   "text": "Skies.",
+   "start": 10.28,
+   "end": 10.92
+  },
+  {
+   "text": "A",
+   "start": 11.32,
+   "end": 11.46
+  },
+  {
+   "text": "galera",
+   "start": 11.46,
+   "end": 11.7
+  },
+  {
+   "text": "chama",
+   "start": 11.7,
+   "end": 11.98
+  },
+  {
+   "text": "muito",
+   "start": 11.98,
+   "end": 12.28
+  },
+  {
+   "text": "de",
+   "start": 12.28,
+   "end": 12.46
+  },
+  {
+   "text": "Moonbreon",
+   "start": 12.46,
+   "end": 12.84
+  },
+  {
+   "text": "por",
+   "start": 12.84,
+   "end": 13.18
+  },
+  {
+   "text": "causa",
+   "start": 13.18,
+   "end": 13.42
+  },
+  {
+   "text": "dessa",
+   "start": 13.42,
+   "end": 13.72
+  },
+  {
+   "text": "lua",
+   "start": 13.72,
+   "end": 14.04
+  },
+  {
+   "text": "enorme",
+   "start": 14.04,
+   "end": 14.3
+  },
+  {
+   "text": "aqui,",
+   "start": 14.3,
+   "end": 14.52
+  },
+  {
+   "text": "grande",
+   "start": 14.8,
+   "end": 15.08
+  },
+  {
+   "text": "atrás",
+   "start": 15.08,
+   "end": 15.44
+  },
+  {
+   "text": "dela.",
+   "start": 15.44,
+   "end": 15.76
+  },
+  {
+   "text": "Sério,",
+   "start": 16.16,
+   "end": 16.48
+  },
+  {
+   "text": "olha",
+   "start": 16.72,
+   "end": 16.86
+  },
+  {
+   "text": "essa",
+   "start": 16.86,
+   "end": 17.02
+  },
+  {
+   "text": "arte,",
+   "start": 17.02,
+   "end": 17.28
+  },
+  {
+   "text": "isso",
+   "start": 17.38,
+   "end": 17.6
+  },
+  {
+   "text": "não",
+   "start": 17.6,
+   "end": 17.74
+  },
+  {
+   "text": "é",
+   "start": 17.74,
+   "end": 17.82
+  },
+  {
+   "text": "uma",
+   "start": 17.82,
+   "end": 17.96
+  },
+  {
+   "text": "carta,",
+   "start": 17.96,
+   "end": 18.24
+  },
+  {
+   "text": "isso",
+   "start": 18.4,
+   "end": 18.52
+  },
+  {
+   "text": "é",
+   "start": 18.52,
+   "end": 18.72
+  },
+  {
+   "text": "quase",
+   "start": 18.72,
+   "end": 19.1
+  },
+  {
+   "text": "um",
+   "start": 19.1,
+   "end": 19.48
+  },
+  {
+   "text": "quadro,",
+   "start": 19.48,
+   "end": 19.88
+  },
+  {
+   "text": "uma",
+   "start": 19.9,
+   "end": 20.04
+  },
+  {
+   "text": "pintura.",
+   "start": 20.04,
+   "end": 20.54
+  },
+  {
+   "text": "Se",
+   "start": 20.54,
+   "end": 21.14
+  },
+  {
+   "text": "um",
+   "start": 21.14,
+   "end": 21.32
+  },
+  {
+   "text": "dia",
+   "start": 21.32,
+   "end": 21.44
+  },
+  {
+   "text": "ela",
+   "start": 21.44,
+   "end": 21.66
+  },
+  {
+   "text": "aparecer",
+   "start": 21.66,
+   "end": 21.86
+  },
+  {
+   "text": "no",
+   "start": 21.86,
+   "end": 22.02
+  },
+  {
+   "text": "nosso",
+   "start": 22.02,
+   "end": 22.18
+  },
+  {
+   "text": "leilão,",
+   "start": 22.18,
+   "end": 22.4
+  },
+  {
+   "text": "eu",
+   "start": 22.56,
+   "end": 22.56
+  },
+  {
+   "text": "tenho",
+   "start": 22.56,
+   "end": 22.64
+  },
+  {
+   "text": "certeza",
+   "start": 22.64,
+   "end": 23.08
+  },
+  {
+   "text": "absoluta",
+   "start": 23.08,
+   "end": 23.7
+  },
+  {
+   "text": "que",
+   "start": 23.7,
+   "end": 23.76
+  },
+  {
+   "text": "vai",
+   "start": 23.76,
+   "end": 23.94
+  },
+  {
+   "text": "ser",
+   "start": 23.94,
+   "end": 24.06
+  },
+  {
+   "text": "uma",
+   "start": 24.06,
+   "end": 24.28
+  },
+  {
+   "text": "guerra",
+   "start": 24.28,
+   "end": 24.6
+  },
+  {
+   "text": "absurda.",
+   "start": 24.6,
+   "end": 25.68
+  },
+  {
+   "text": "E",
+   "start": 26.08,
+   "end": 26.22
+  },
+  {
+   "text": "se",
+   "start": 26.22,
+   "end": 26.38
+  },
+  {
+   "text": "você",
+   "start": 26.38,
+   "end": 26.64
+  },
+  {
+   "text": "quiser",
+   "start": 26.64,
+   "end": 26.84
+  },
+  {
+   "text": "participar,",
+   "start": 26.84,
+   "end": 27.36
+  },
+  {
+   "text": "manda",
+   "start": 27.76,
+   "end": 27.9
+  },
+  {
+   "text": "a",
+   "start": 27.9,
+   "end": 28.06
+  },
+  {
+   "text": "“GRUPO”",
+   "start": 28.06,
+   "end": 28.34
+  },
+  {
+   "text": "aqui",
+   "start": 28.34,
+   "end": 28.46
+  },
+  {
+   "text": "embaixo,",
+   "start": 28.46,
+   "end": 28.96
+  },
+  {
+   "text": "ou",
+   "start": 29.2,
+   "end": 29.38
+  },
+  {
+   "text": "no",
+   "start": 29.38,
+   "end": 29.5
+  },
+  {
+   "text": "meu",
+   "start": 29.5,
+   "end": 29.62
+  },
+  {
+   "text": "direct,",
+   "start": 29.62,
+   "end": 30.02
+  },
+  {
+   "text": "que",
+   "start": 30.42,
+   "end": 30.54
+  },
+  {
+   "text": "eu",
+   "start": 30.54,
+   "end": 30.66
+  },
+  {
+   "text": "te",
+   "start": 30.66,
+   "end": 30.86
+  },
+  {
+   "text": "mando",
+   "start": 30.86,
+   "end": 31.34
+  },
+  {
+   "text": "diretamente",
+   "start": 31.34,
+   "end": 32.04
+  },
+  {
+   "text": "o",
+   "start": 32.04,
+   "end": 32.18
+  },
+  {
+   "text": "link",
+   "start": 32.18,
+   "end": 32.54
+  },
+  {
+   "text": "para",
+   "start": 32.54,
+   "end": 32.94
+  },
+  {
+   "text": "você",
+   "start": 32.94,
+   "end": 33.24
+  },
+  {
+   "text": "entrar",
+   "start": 33.24,
+   "end": 33.74
+  },
+  {
+   "text": "nessa",
+   "start": 33.74,
+   "end": 34.18
+  },
+  {
+   "text": "batalha.",
+   "start": 34.18,
+   "end": 34.78
+  }
+ ],
+ "keywords": [
+  "tudo",
+  "moderno",
+  "ninguém",
+  "umbreon",
+  "vmax",
+  "alternativa",
+  "evolving",
+  "skies",
+  "moonbreon",
+  "lua",
+  "enorme",
+  "arte",
+  "quadro",
+  "pintura",
+  "leilão",
+  "guerra",
+  "absurda",
+  "grupo",
+  "direct",
+  "link",
+  "batalha"
+ ],
+ "cam": [
+  {
+   "t": 0,
+   "x": 0.5,
+   "y": 0.5,
+   "s": 0.85
+  },
+  {
+   "t": 1.5,
+   "x": 0.5,
+   "y": 0.5,
+   "s": 0.9,
+   "cut": true
+  },
+  {
+   "t": 4.7,
+   "x": 0.5,
+   "y": 0.48,
+   "s": 1.0
+  },
+  {
+   "t": 4.76,
+   "x": 0.55,
+   "y": 0.3,
+   "s": 1.35,
+   "cut": true
+  },
+  {
+   "t": 6.6,
+   "x": 0.55,
+   "y": 0.34,
+   "s": 1.45
+  },
+  {
+   "t": 6.66,
+   "x": 0.5,
+   "y": 0.5,
+   "s": 0.86,
+   "cut": true
+  },
+  {
+   "t": 11.25,
+   "x": 0.5,
+   "y": 0.5,
+   "s": 0.9
+  },
+  {
+   "t": 11.3,
+   "x": 0.58,
+   "y": 0.25,
+   "s": 1.9,
+   "cut": true
+  },
+  {
+   "t": 13.6,
+   "x": 0.6,
+   "y": 0.27,
+   "s": 2.05
+  },
+  {
+   "t": 13.62,
+   "x": 0.17,
+   "y": 0.18,
+   "s": 2.7,
+   "cut": true
+  },
+  {
+   "t": 16.05,
+   "x": 0.19,
+   "y": 0.19,
+   "s": 2.9
+  },
+  {
+   "t": 16.1,
+   "x": 0.6,
+   "y": 0.3,
+   "s": 2.3,
+   "cut": true
+  },
+  {
+   "t": 19.3,
+   "x": 0.3,
+   "y": 0.52,
+   "s": 2.0
+  },
+  {
+   "t": 19.38,
+   "x": 0.5,
+   "y": 0.5,
+   "s": 0.86,
+   "cut": true
+  },
+  {
+   "t": 20.5,
+   "x": 0.5,
+   "y": 0.5,
+   "s": 0.9
+  },
+  {
+   "t": 26.0,
+   "x": 0.5,
+   "y": 0.5,
+   "s": 0.95
+  }
+ ],
+ "stickers": [
+  {
+   "t": 0.1,
+   "d": 1.4,
+   "text": "PARA TUDO!",
+   "bg": "#FF3B3B",
+   "fg": "#fff",
+   "rot": -6,
+   "y": 0.47,
+   "size": 150,
+   "shake": true
+  },
+  {
+   "t": 5.0,
+   "d": 1.6,
+   "text": "QUASE NINGUÉM TEM 😬",
+   "bg": "#FF3B3B",
+   "fg": "#fff",
+   "rot": 4,
+   "y": 0.7,
+   "size": 88,
+   "shake": true
+  },
+  {
+   "t": 12.4,
+   "d": 1.25,
+   "text": "MOONBREON 🌕",
+   "rot": -5,
+   "y": 0.68,
+   "size": 132,
+   "shake": true
+  },
+  {
+   "t": 14.05,
+   "d": 1.9,
+   "text": "A LUA!",
+   "bg": "#fff",
+   "rot": 6,
+   "x": 0.68,
+   "y": 0.36,
+   "size": 100
+  },
+  {
+   "t": 17.0,
+   "d": 2.2,
+   "text": "OLHA ESSA ARTE 👀",
+   "bg": "#3FD7FF",
+   "rot": -3,
+   "y": 0.72,
+   "size": 90
+  },
+  {
+   "t": 19.45,
+   "d": 1.1,
+   "text": "É UM QUADRO! 🖼️",
+   "rot": 4,
+   "y": 0.72,
+   "size": 104,
+   "shake": true
+  },
+  {
+   "t": 24.25,
+   "d": 1.7,
+   "text": "GUERRA DE LANCE!",
+   "bg": "#FF3B3B",
+   "fg": "#fff",
+   "rot": -6,
+   "y": 0.5,
+   "size": 118,
+   "shake": true
+  },
+  {
+   "t": 28.3,
+   "d": 1.8,
+   "text": "COMENTA “GRUPO”\nOU MANDA NO DIRECT",
+   "bg": "#3FD7FF",
+   "rot": 3,
+   "y": 0.57,
+   "size": 66
+  }
+ ],
+ "chips": [
+  {
+   "t": 7.0,
+   "text": "UMBREON VMAX",
+   "color": "#fff"
+  },
+  {
+   "t": 8.2,
+   "text": "ALT ART",
+   "color": "#FFD23F"
+  },
+  {
+   "t": 9.75,
+   "text": "EVOLVING SKIES · 215/203",
+   "color": "#3FD7FF"
+  }
+ ],
+ "chipsUntil": 11.25,
+ "fx": [
+  {
+   "t": 0.12,
+   "d": 0.18,
+   "kind": "flash"
+  },
+  {
+   "t": 1.5,
+   "d": 0.22,
+   "kind": "flash"
+  },
+  {
+   "t": 13.62,
+   "d": 0.15,
+   "kind": "flash"
+  },
+  {
+   "t": 13.75,
+   "d": 2.3,
+   "kind": "circle",
+   "x": 0.17,
+   "y": 0.18,
+   "r": 0.14
+  },
+  {
+   "t": 19.4,
+   "d": 1.15,
+   "kind": "frame"
+  },
+  {
+   "t": 24.25,
+   "d": 0.5,
+   "kind": "shake"
+  }
+ ],
+ "auction": {
+  "from": 20.55,
+  "to": 26.0,
+  "title": "LEILÃO SUPPLY TCG",
+  "bids": [
+   {
+    "t": 21.5,
+    "who": "@colecionador_pr",
+    "text": "Dou lance! 🔥"
+   },
+   {
+    "t": 22.2,
+    "who": "@moonbreon.br",
+    "text": "Cubro!"
+   },
+   {
+    "t": 22.75,
+    "who": "@pikafan",
+    "text": "+50"
+   },
+   {
+    "t": 23.25,
+    "who": "@colecionador_pr",
+    "text": "Cubro de novo!"
+   },
+   {
+    "t": 23.7,
+    "who": "@moonbreon.br",
+    "text": "+100 😤"
+   },
+   {
+    "t": 24.1,
+    "who": "@tcg_curitiba",
+    "text": "Não vou perder essa!"
+   },
+   {
+    "t": 24.6,
+    "who": "@pikafan",
+    "text": "+100!!"
+   },
+   {
+    "t": 25.1,
+    "who": "",
+    "text": "Dou-lhe uma... 🔨",
+    "me": true
+   }
+  ]
+ },
+ "cta": {
+  "from": 26.0,
+  "keyword": "GRUPO",
+  "line1": "QUER",
+  "line2": "PARTICIPAR?"
+ },
+ "sfx": [
+  {
+   "t": 0.1,
+   "src": "sfx/impact.wav",
+   "v": 0.9
+  },
+  {
+   "t": 0.66,
+   "src": "sfx/impact.wav",
+   "v": 0.9
+  },
+  {
+   "t": 1.35,
+   "src": "sfx/whoosh.wav",
+   "v": 0.6
+  },
+  {
+   "t": 4.7,
+   "src": "sfx/whoosh.wav",
+   "v": 0.45
+  },
+  {
+   "t": 5.0,
+   "src": "sfx/pop.wav",
+   "v": 0.6
+  },
+  {
+   "t": 6.6,
+   "src": "sfx/whoosh.wav",
+   "v": 0.4
+  },
+  {
+   "t": 7.0,
+   "src": "sfx/pop.wav",
+   "v": 0.5
+  },
+  {
+   "t": 8.2,
+   "src": "sfx/pop.wav",
+   "v": 0.5
+  },
+  {
+   "t": 9.75,
+   "src": "sfx/pop.wav",
+   "v": 0.5
+  },
+  {
+   "t": 11.25,
+   "src": "sfx/whoosh.wav",
+   "v": 0.45
+  },
+  {
+   "t": 12.4,
+   "src": "sfx/impact.wav",
+   "v": 0.8
+  },
+  {
+   "t": 13.55,
+   "src": "sfx/whoosh.wav",
+   "v": 0.5
+  },
+  {
+   "t": 14.05,
+   "src": "sfx/pop.wav",
+   "v": 0.5
+  },
+  {
+   "t": 16.05,
+   "src": "sfx/whoosh.wav",
+   "v": 0.4
+  },
+  {
+   "t": 19.35,
+   "src": "sfx/whoosh.wav",
+   "v": 0.5
+  },
+  {
+   "t": 19.45,
+   "src": "sfx/ding.wav",
+   "v": 0.45
+  },
+  {
+   "t": 19.9,
+   "src": "sfx/riser.wav",
+   "v": 0.5
+  },
+  {
+   "t": 20.55,
+   "src": "sfx/whoosh.wav",
+   "v": 0.6
+  },
+  {
+   "t": 21.5,
+   "src": "sfx/pop.wav",
+   "v": 0.45
+  },
+  {
+   "t": 22.2,
+   "src": "sfx/pop.wav",
+   "v": 0.45
+  },
+  {
+   "t": 22.75,
+   "src": "sfx/pop.wav",
+   "v": 0.45
+  },
+  {
+   "t": 23.25,
+   "src": "sfx/pop.wav",
+   "v": 0.45
+  },
+  {
+   "t": 23.7,
+   "src": "sfx/pop.wav",
+   "v": 0.45
+  },
+  {
+   "t": 24.1,
+   "src": "sfx/pop.wav",
+   "v": 0.45
+  },
+  {
+   "t": 24.25,
+   "src": "sfx/impact.wav",
+   "v": 0.9
+  },
+  {
+   "t": 24.6,
+   "src": "sfx/pop.wav",
+   "v": 0.45
+  },
+  {
+   "t": 25.1,
+   "src": "sfx/pop.wav",
+   "v": 0.45
+  },
+  {
+   "t": 25.95,
+   "src": "sfx/whoosh.wav",
+   "v": 0.6
+  },
+  {
+   "t": 27.7,
+   "src": "sfx/pop.wav",
+   "v": 0.6
+  },
+  {
+   "t": 28.3,
+   "src": "sfx/pop.wav",
+   "v": 0.5
+  },
+  {
+   "t": 30.0,
+   "src": "sfx/ding.wav",
+   "v": 0.4
+  }
+ ]
+}
