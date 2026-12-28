@@ -18,13 +18,13 @@ jobs:
       - name: Transcrever (Whisper no runner)
         run: |
           pip install -q faster-whisper
-          A=$(ls v2/audio/${{ github.event.inputs.audio }}.* | grep -v json | head -1)
+          A=$(ls v2/audio/${{ github.event.inputs.audio }}.* | grep -v json | grep -v 16k | head -1)
           python3 - "$A" v2/audio/${{ github.event.inputs.audio }}.json <<'PY'
           import sys, json
           from faster_whisper import WhisperModel
-          import subprocess, numpy as np
-          raw = subprocess.run(['ffmpeg','-v','error','-i',sys.argv[1],'-f','f32le','-ac','1','-ar','16000','-'], capture_output=True, check=True).stdout
-          audio = np.frombuffer(raw, np.float32)
+          import wave, numpy as np
+          w = wave.open(sys.argv[1].rsplit('.',1)[0] + '16k.wav')
+          audio = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
           m = WhisperModel('medium', device='cpu', compute_type='int8')
           segs, info = m.transcribe(audio, language='pt', word_timestamps=True, vad_filter=False, beam_size=5)
           words = []
