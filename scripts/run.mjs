@@ -125,7 +125,7 @@ if (STYLE === 'v2') {
     W.push({text: w, start: Math.max(0, s / SPEED), end: e / SPEED});
   }
   if (ctaIdx < 0) ctaIdx = W.length;
-  const dur = W[W.length - 1].end + 0.9;
+  const dur = W[W.length - 1].end + 2.0;
   const sStarts = [];
   for (let k = 1; k < ctaIdx; k++) if (/[.!?…]$/.test(W[k - 1].text)) sStarts.push(W[k].start);
   const ctaT = W[ctaIdx]?.start ?? dur - 4;
